@@ -9,110 +9,54 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SearchRouteImport } from './routes/search'
-import { Route as ProductsRouteImport } from './routes/products'
-import { Route as OrdersRouteImport } from './routes/orders'
-import { Route as NotificationsRouteImport } from './routes/notifications'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as CartRouteImport } from './routes/cart'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ListsIndexRouteImport } from './routes/lists.index'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as RiderDriverIdRouteImport } from './routes/rider.$driverId'
-import { Route as ProductSlugRouteImport } from './routes/product.$slug'
-import { Route as OrderCallbackRouteImport } from './routes/order.callback'
-import { Route as ListsIdRouteImport } from './routes/lists.$id'
-import { Route as CategorySlugRouteImport } from './routes/category.$slug'
-import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
-import { Route as AdminZonesRouteImport } from './routes/admin.zones'
-import { Route as AdminSettlementsRouteImport } from './routes/admin.settlements'
-import { Route as AdminRiderPayRouteImport } from './routes/admin.rider-pay'
-import { Route as AdminRefundRequestsRouteImport } from './routes/admin.refund-requests'
-import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
-import { Route as AdminInventoryRouteImport } from './routes/admin.inventory'
-import { Route as AdminDeliveriesRouteImport } from './routes/admin.deliveries'
-import { Route as AdminCreditRouteImport } from './routes/admin.credit'
-import { Route as AdminConsumerOrdersRouteImport } from './routes/admin.consumer-orders'
-import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
-import { Route as AdminCatalogRouteImport } from './routes/admin.catalog'
-import { Route as AccountRecurringRouteImport } from './routes/account.recurring'
-import { Route as AccountCreditRouteImport } from './routes/account.credit'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AccountAddressesRouteImport } from './routes/account.addresses'
+import { Route as AccountCreditRouteImport } from './routes/account.credit'
+import { Route as AccountRecurringRouteImport } from './routes/account.recurring'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminCatalogRouteImport } from './routes/admin.catalog'
+import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
+import { Route as AdminConsumerOrdersRouteImport } from './routes/admin.consumer-orders'
+import { Route as AdminCreditRouteImport } from './routes/admin.credit'
+import { Route as AdminDeliveriesRouteImport } from './routes/admin.deliveries'
+import { Route as AdminInventoryRouteImport } from './routes/admin.inventory'
+import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as AdminRefundRequestsRouteImport } from './routes/admin.refund-requests'
+import { Route as AdminRiderPayRouteImport } from './routes/admin.rider-pay'
+import { Route as AdminSettlementsRouteImport } from './routes/admin.settlements'
+import { Route as AdminZonesRouteImport } from './routes/admin.zones'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as ListsIndexRouteImport } from './routes/lists.index'
+import { Route as ListsIdRouteImport } from './routes/lists.$id'
+import { Route as OrderCallbackRouteImport } from './routes/order.callback'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
+import { Route as RiderDriverIdRouteImport } from './routes/rider.$driverId'
+import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
+import { Route as ApiAuthRefreshRouteImport } from './routes/api.auth.refresh'
+import { Route as ApiSessionClearRouteImport } from './routes/api.session.clear'
+import { Route as ApiSessionRefreshRouteImport } from './routes/api.session.refresh'
+import { Route as ApiSessionStoreRouteImport } from './routes/api.session.store'
 import { Route as OrderIdIndexRouteImport } from './routes/order.$id.index'
 import { Route as OrderIdConfirmationRouteImport } from './routes/order.$id.confirmation'
-import { Route as ApiSessionStoreRouteImport } from './routes/api.session.store'
-import { Route as ApiSessionRefreshRouteImport } from './routes/api.session.refresh'
-import { Route as ApiSessionHandoffRouteImport } from './routes/api.session.handoff'
-import { Route as ApiSessionClearRouteImport } from './routes/api.session.clear'
-import { Route as ApiAuthRefreshRouteImport } from './routes/api.auth.refresh'
-import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
 import { Route as AdminProductIdPricesRouteImport } from './routes/admin.product.$id.prices'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrdersRoute = OrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NotificationsRoute = NotificationsRouteImport.update({
-  id: '/notifications',
-  path: '/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HowItWorksRoute = HowItWorksRouteImport.update({
-  id: '/how-it-works',
-  path: '/how-it-works',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CartRoute = CartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -120,109 +64,69 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ListsIndexRoute = ListsIndexRouteImport.update({
-  id: '/lists/',
-  path: '/lists/',
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RiderDriverIdRoute = RiderDriverIdRouteImport.update({
-  id: '/rider/$driverId',
-  path: '/rider/$driverId',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductSlugRoute = ProductSlugRouteImport.update({
-  id: '/product/$slug',
-  path: '/product/$slug',
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OrderCallbackRoute = OrderCallbackRouteImport.update({
-  id: '/order/callback',
-  path: '/order/callback',
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ListsIdRoute = ListsIdRouteImport.update({
-  id: '/lists/$id',
-  path: '/lists/$id',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CategorySlugRoute = CategorySlugRouteImport.update({
-  id: '/category/$slug',
-  path: '/category/$slug',
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthCallbackRoute = AuthCallbackRouteImport.update({
-  id: '/auth/callback',
-  path: '/auth/callback',
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminZonesRoute = AdminZonesRouteImport.update({
-  id: '/admin/zones',
-  path: '/admin/zones',
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminSettlementsRoute = AdminSettlementsRouteImport.update({
-  id: '/admin/settlements',
-  path: '/admin/settlements',
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRiderPayRoute = AdminRiderPayRouteImport.update({
-  id: '/admin/rider-pay',
-  path: '/admin/rider-pay',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRefundRequestsRoute = AdminRefundRequestsRouteImport.update({
-  id: '/admin/refund-requests',
-  path: '/admin/refund-requests',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminOrdersRoute = AdminOrdersRouteImport.update({
-  id: '/admin/orders',
-  path: '/admin/orders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminInventoryRoute = AdminInventoryRouteImport.update({
-  id: '/admin/inventory',
-  path: '/admin/inventory',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminDeliveriesRoute = AdminDeliveriesRouteImport.update({
-  id: '/admin/deliveries',
-  path: '/admin/deliveries',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminCreditRoute = AdminCreditRouteImport.update({
-  id: '/admin/credit',
-  path: '/admin/credit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminConsumerOrdersRoute = AdminConsumerOrdersRouteImport.update({
-  id: '/admin/consumer-orders',
-  path: '/admin/consumer-orders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
-  id: '/admin/categories',
-  path: '/admin/categories',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminCatalogRoute = AdminCatalogRouteImport.update({
-  id: '/admin/catalog',
-  path: '/admin/catalog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRecurringRoute = AccountRecurringRouteImport.update({
-  id: '/recurring',
-  path: '/recurring',
+const AccountAddressesRoute = AccountAddressesRouteImport.update({
+  id: '/addresses',
+  path: '/addresses',
   getParentRoute: () => AccountRoute,
 } as any)
 const AccountCreditRoute = AccountCreditRouteImport.update({
@@ -230,10 +134,130 @@ const AccountCreditRoute = AccountCreditRouteImport.update({
   path: '/credit',
   getParentRoute: () => AccountRoute,
 } as any)
-const AccountAddressesRoute = AccountAddressesRouteImport.update({
-  id: '/addresses',
-  path: '/addresses',
+const AccountRecurringRoute = AccountRecurringRouteImport.update({
+  id: '/recurring',
+  path: '/recurring',
   getParentRoute: () => AccountRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCatalogRoute = AdminCatalogRouteImport.update({
+  id: '/admin/catalog',
+  path: '/admin/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
+  id: '/admin/categories',
+  path: '/admin/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminConsumerOrdersRoute = AdminConsumerOrdersRouteImport.update({
+  id: '/admin/consumer-orders',
+  path: '/admin/consumer-orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCreditRoute = AdminCreditRouteImport.update({
+  id: '/admin/credit',
+  path: '/admin/credit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDeliveriesRoute = AdminDeliveriesRouteImport.update({
+  id: '/admin/deliveries',
+  path: '/admin/deliveries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminInventoryRoute = AdminInventoryRouteImport.update({
+  id: '/admin/inventory',
+  path: '/admin/inventory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/admin/orders',
+  path: '/admin/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRefundRequestsRoute = AdminRefundRequestsRouteImport.update({
+  id: '/admin/refund-requests',
+  path: '/admin/refund-requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRiderPayRoute = AdminRiderPayRouteImport.update({
+  id: '/admin/rider-pay',
+  path: '/admin/rider-pay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSettlementsRoute = AdminSettlementsRouteImport.update({
+  id: '/admin/settlements',
+  path: '/admin/settlements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminZonesRoute = AdminZonesRouteImport.update({
+  id: '/admin/zones',
+  path: '/admin/zones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListsIndexRoute = ListsIndexRouteImport.update({
+  id: '/lists/',
+  path: '/lists/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListsIdRoute = ListsIdRouteImport.update({
+  id: '/lists/$id',
+  path: '/lists/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderCallbackRoute = OrderCallbackRouteImport.update({
+  id: '/order/callback',
+  path: '/order/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiderDriverIdRoute = RiderDriverIdRouteImport.update({
+  id: '/rider/$driverId',
+  path: '/rider/$driverId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
+  id: '/api/auth/refresh',
+  path: '/api/auth/refresh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSessionClearRoute = ApiSessionClearRouteImport.update({
+  id: '/api/session/clear',
+  path: '/api/session/clear',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSessionRefreshRoute = ApiSessionRefreshRouteImport.update({
+  id: '/api/session/refresh',
+  path: '/api/session/refresh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSessionStoreRoute = ApiSessionStoreRouteImport.update({
+  id: '/api/session/store',
+  path: '/api/session/store',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const OrderIdIndexRoute = OrderIdIndexRouteImport.update({
   id: '/order/$id/',
@@ -243,36 +267,6 @@ const OrderIdIndexRoute = OrderIdIndexRouteImport.update({
 const OrderIdConfirmationRoute = OrderIdConfirmationRouteImport.update({
   id: '/order/$id/confirmation',
   path: '/order/$id/confirmation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSessionStoreRoute = ApiSessionStoreRouteImport.update({
-  id: '/api/session/store',
-  path: '/api/session/store',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSessionRefreshRoute = ApiSessionRefreshRouteImport.update({
-  id: '/api/session/refresh',
-  path: '/api/session/refresh',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSessionHandoffRoute = ApiSessionHandoffRouteImport.update({
-  id: '/api/session/handoff',
-  path: '/api/session/handoff',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSessionClearRoute = ApiSessionClearRouteImport.update({
-  id: '/api/session/clear',
-  path: '/api/session/clear',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
-  id: '/api/auth/refresh',
-  path: '/api/auth/refresh',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
-  id: '/api/auth/login',
-  path: '/api/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminProductIdPricesRoute = AdminProductIdPricesRouteImport.update({
@@ -321,7 +315,6 @@ export interface FileRoutesByFullPath {
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/refresh': typeof ApiAuthRefreshRoute
   '/api/session/clear': typeof ApiSessionClearRoute
-  '/api/session/handoff': typeof ApiSessionHandoffRoute
   '/api/session/refresh': typeof ApiSessionRefreshRoute
   '/api/session/store': typeof ApiSessionStoreRoute
   '/order/$id/confirmation': typeof OrderIdConfirmationRoute
@@ -368,7 +361,6 @@ export interface FileRoutesByTo {
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/refresh': typeof ApiAuthRefreshRoute
   '/api/session/clear': typeof ApiSessionClearRoute
-  '/api/session/handoff': typeof ApiSessionHandoffRoute
   '/api/session/refresh': typeof ApiSessionRefreshRoute
   '/api/session/store': typeof ApiSessionStoreRoute
   '/order/$id/confirmation': typeof OrderIdConfirmationRoute
@@ -416,7 +408,6 @@ export interface FileRoutesById {
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/refresh': typeof ApiAuthRefreshRoute
   '/api/session/clear': typeof ApiSessionClearRoute
-  '/api/session/handoff': typeof ApiSessionHandoffRoute
   '/api/session/refresh': typeof ApiSessionRefreshRoute
   '/api/session/store': typeof ApiSessionStoreRoute
   '/order/$id/confirmation': typeof OrderIdConfirmationRoute
@@ -465,7 +456,6 @@ export interface FileRouteTypes {
     | '/api/auth/login'
     | '/api/auth/refresh'
     | '/api/session/clear'
-    | '/api/session/handoff'
     | '/api/session/refresh'
     | '/api/session/store'
     | '/order/$id/confirmation'
@@ -512,7 +502,6 @@ export interface FileRouteTypes {
     | '/api/auth/login'
     | '/api/auth/refresh'
     | '/api/session/clear'
-    | '/api/session/handoff'
     | '/api/session/refresh'
     | '/api/session/store'
     | '/order/$id/confirmation'
@@ -559,7 +548,6 @@ export interface FileRouteTypes {
     | '/api/auth/login'
     | '/api/auth/refresh'
     | '/api/session/clear'
-    | '/api/session/handoff'
     | '/api/session/refresh'
     | '/api/session/store'
     | '/order/$id/confirmation'
@@ -604,7 +592,6 @@ export interface RootRouteChildren {
   ApiAuthLoginRoute: typeof ApiAuthLoginRoute
   ApiAuthRefreshRoute: typeof ApiAuthRefreshRoute
   ApiSessionClearRoute: typeof ApiSessionClearRoute
-  ApiSessionHandoffRoute: typeof ApiSessionHandoffRoute
   ApiSessionRefreshRoute: typeof ApiSessionRefreshRoute
   ApiSessionStoreRoute: typeof ApiSessionStoreRoute
   OrderIdConfirmationRoute: typeof OrderIdConfirmationRoute
@@ -614,88 +601,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orders': {
-      id: '/orders'
-      path: '/orders'
-      fullPath: '/orders'
-      preLoaderRoute: typeof OrdersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/notifications': {
-      id: '/notifications'
-      path: '/notifications'
-      fullPath: '/notifications'
-      preLoaderRoute: typeof NotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-it-works': {
-      id: '/how-it-works'
-      path: '/how-it-works'
-      fullPath: '/how-it-works'
-      preLoaderRoute: typeof HowItWorksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cart': {
-      id: '/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof CartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -705,151 +615,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lists/': {
-      id: '/lists/'
-      path: '/lists'
-      fullPath: '/lists/'
-      preLoaderRoute: typeof ListsIndexRouteImport
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/admin'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/rider/$driverId': {
-      id: '/rider/$driverId'
-      path: '/rider/$driverId'
-      fullPath: '/rider/$driverId'
-      preLoaderRoute: typeof RiderDriverIdRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/product/$slug': {
-      id: '/product/$slug'
-      path: '/product/$slug'
-      fullPath: '/product/$slug'
-      preLoaderRoute: typeof ProductSlugRouteImport
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/order/callback': {
-      id: '/order/callback'
-      path: '/order/callback'
-      fullPath: '/order/callback'
-      preLoaderRoute: typeof OrderCallbackRouteImport
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lists/$id': {
-      id: '/lists/$id'
-      path: '/lists/$id'
-      fullPath: '/lists/$id'
-      preLoaderRoute: typeof ListsIdRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/category/$slug': {
-      id: '/category/$slug'
-      path: '/category/$slug'
-      fullPath: '/category/$slug'
-      preLoaderRoute: typeof CategorySlugRouteImport
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/callback': {
-      id: '/auth/callback'
-      path: '/auth/callback'
-      fullPath: '/auth/callback'
-      preLoaderRoute: typeof AuthCallbackRouteImport
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/zones': {
-      id: '/admin/zones'
-      path: '/admin/zones'
-      fullPath: '/admin/zones'
-      preLoaderRoute: typeof AdminZonesRouteImport
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/settlements': {
-      id: '/admin/settlements'
-      path: '/admin/settlements'
-      fullPath: '/admin/settlements'
-      preLoaderRoute: typeof AdminSettlementsRouteImport
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/rider-pay': {
-      id: '/admin/rider-pay'
-      path: '/admin/rider-pay'
-      fullPath: '/admin/rider-pay'
-      preLoaderRoute: typeof AdminRiderPayRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/refund-requests': {
-      id: '/admin/refund-requests'
-      path: '/admin/refund-requests'
-      fullPath: '/admin/refund-requests'
-      preLoaderRoute: typeof AdminRefundRequestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/orders': {
-      id: '/admin/orders'
-      path: '/admin/orders'
-      fullPath: '/admin/orders'
-      preLoaderRoute: typeof AdminOrdersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/inventory': {
-      id: '/admin/inventory'
-      path: '/admin/inventory'
-      fullPath: '/admin/inventory'
-      preLoaderRoute: typeof AdminInventoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/deliveries': {
-      id: '/admin/deliveries'
-      path: '/admin/deliveries'
-      fullPath: '/admin/deliveries'
-      preLoaderRoute: typeof AdminDeliveriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/credit': {
-      id: '/admin/credit'
-      path: '/admin/credit'
-      fullPath: '/admin/credit'
-      preLoaderRoute: typeof AdminCreditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/consumer-orders': {
-      id: '/admin/consumer-orders'
-      path: '/admin/consumer-orders'
-      fullPath: '/admin/consumer-orders'
-      preLoaderRoute: typeof AdminConsumerOrdersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/categories': {
-      id: '/admin/categories'
-      path: '/admin/categories'
-      fullPath: '/admin/categories'
-      preLoaderRoute: typeof AdminCategoriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/catalog': {
-      id: '/admin/catalog'
-      path: '/admin/catalog'
-      fullPath: '/admin/catalog'
-      preLoaderRoute: typeof AdminCatalogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account/recurring': {
-      id: '/account/recurring'
-      path: '/recurring'
-      fullPath: '/account/recurring'
-      preLoaderRoute: typeof AccountRecurringRouteImport
+    '/account/addresses': {
+      id: '/account/addresses'
+      path: '/addresses'
+      fullPath: '/account/addresses'
+      preLoaderRoute: typeof AccountAddressesRouteImport
       parentRoute: typeof AccountRoute
     }
     '/account/credit': {
@@ -859,12 +713,180 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountCreditRouteImport
       parentRoute: typeof AccountRoute
     }
-    '/account/addresses': {
-      id: '/account/addresses'
-      path: '/addresses'
-      fullPath: '/account/addresses'
-      preLoaderRoute: typeof AccountAddressesRouteImport
+    '/account/recurring': {
+      id: '/account/recurring'
+      path: '/recurring'
+      fullPath: '/account/recurring'
+      preLoaderRoute: typeof AccountRecurringRouteImport
       parentRoute: typeof AccountRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/catalog': {
+      id: '/admin/catalog'
+      path: '/admin/catalog'
+      fullPath: '/admin/catalog'
+      preLoaderRoute: typeof AdminCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/categories': {
+      id: '/admin/categories'
+      path: '/admin/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AdminCategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/consumer-orders': {
+      id: '/admin/consumer-orders'
+      path: '/admin/consumer-orders'
+      fullPath: '/admin/consumer-orders'
+      preLoaderRoute: typeof AdminConsumerOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/credit': {
+      id: '/admin/credit'
+      path: '/admin/credit'
+      fullPath: '/admin/credit'
+      preLoaderRoute: typeof AdminCreditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/deliveries': {
+      id: '/admin/deliveries'
+      path: '/admin/deliveries'
+      fullPath: '/admin/deliveries'
+      preLoaderRoute: typeof AdminDeliveriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/inventory': {
+      id: '/admin/inventory'
+      path: '/admin/inventory'
+      fullPath: '/admin/inventory'
+      preLoaderRoute: typeof AdminInventoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/admin/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/refund-requests': {
+      id: '/admin/refund-requests'
+      path: '/admin/refund-requests'
+      fullPath: '/admin/refund-requests'
+      preLoaderRoute: typeof AdminRefundRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/rider-pay': {
+      id: '/admin/rider-pay'
+      path: '/admin/rider-pay'
+      fullPath: '/admin/rider-pay'
+      preLoaderRoute: typeof AdminRiderPayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/settlements': {
+      id: '/admin/settlements'
+      path: '/admin/settlements'
+      fullPath: '/admin/settlements'
+      preLoaderRoute: typeof AdminSettlementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/zones': {
+      id: '/admin/zones'
+      path: '/admin/zones'
+      fullPath: '/admin/zones'
+      preLoaderRoute: typeof AdminZonesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lists/': {
+      id: '/lists/'
+      path: '/lists'
+      fullPath: '/lists/'
+      preLoaderRoute: typeof ListsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lists/$id': {
+      id: '/lists/$id'
+      path: '/lists/$id'
+      fullPath: '/lists/$id'
+      preLoaderRoute: typeof ListsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order/callback': {
+      id: '/order/callback'
+      path: '/order/callback'
+      fullPath: '/order/callback'
+      preLoaderRoute: typeof OrderCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rider/$driverId': {
+      id: '/rider/$driverId'
+      path: '/rider/$driverId'
+      fullPath: '/rider/$driverId'
+      preLoaderRoute: typeof RiderDriverIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/refresh': {
+      id: '/api/auth/refresh'
+      path: '/api/auth/refresh'
+      fullPath: '/api/auth/refresh'
+      preLoaderRoute: typeof ApiAuthRefreshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/session/clear': {
+      id: '/api/session/clear'
+      path: '/api/session/clear'
+      fullPath: '/api/session/clear'
+      preLoaderRoute: typeof ApiSessionClearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/session/refresh': {
+      id: '/api/session/refresh'
+      path: '/api/session/refresh'
+      fullPath: '/api/session/refresh'
+      preLoaderRoute: typeof ApiSessionRefreshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/session/store': {
+      id: '/api/session/store'
+      path: '/api/session/store'
+      fullPath: '/api/session/store'
+      preLoaderRoute: typeof ApiSessionStoreRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/order/$id/': {
       id: '/order/$id/'
@@ -878,48 +900,6 @@ declare module '@tanstack/react-router' {
       path: '/order/$id/confirmation'
       fullPath: '/order/$id/confirmation'
       preLoaderRoute: typeof OrderIdConfirmationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/session/store': {
-      id: '/api/session/store'
-      path: '/api/session/store'
-      fullPath: '/api/session/store'
-      preLoaderRoute: typeof ApiSessionStoreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/session/refresh': {
-      id: '/api/session/refresh'
-      path: '/api/session/refresh'
-      fullPath: '/api/session/refresh'
-      preLoaderRoute: typeof ApiSessionRefreshRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/session/handoff': {
-      id: '/api/session/handoff'
-      path: '/api/session/handoff'
-      fullPath: '/api/session/handoff'
-      preLoaderRoute: typeof ApiSessionHandoffRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/session/clear': {
-      id: '/api/session/clear'
-      path: '/api/session/clear'
-      fullPath: '/api/session/clear'
-      preLoaderRoute: typeof ApiSessionClearRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/refresh': {
-      id: '/api/auth/refresh'
-      path: '/api/auth/refresh'
-      fullPath: '/api/auth/refresh'
-      preLoaderRoute: typeof ApiAuthRefreshRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/login': {
-      id: '/api/auth/login'
-      path: '/api/auth/login'
-      fullPath: '/api/auth/login'
-      preLoaderRoute: typeof ApiAuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/product/$id/prices': {
@@ -984,7 +964,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthLoginRoute: ApiAuthLoginRoute,
   ApiAuthRefreshRoute: ApiAuthRefreshRoute,
   ApiSessionClearRoute: ApiSessionClearRoute,
-  ApiSessionHandoffRoute: ApiSessionHandoffRoute,
   ApiSessionRefreshRoute: ApiSessionRefreshRoute,
   ApiSessionStoreRoute: ApiSessionStoreRoute,
   OrderIdConfirmationRoute: OrderIdConfirmationRoute,

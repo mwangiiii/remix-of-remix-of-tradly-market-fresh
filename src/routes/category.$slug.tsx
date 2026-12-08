@@ -14,6 +14,7 @@ import {
 } from "../marketplace/api/marketplaceApi";
 import {
   siteUrl,
+  categoryPath,
   jsonLd,
   categoryItemListLd,
   breadcrumbLd,
@@ -24,7 +25,7 @@ import type { MarketplaceCategory, MarketplaceProduct } from "../marketplace/typ
 export const Route = createFileRoute("/category/$slug")({
   head: ({ loaderData, params }) => {
     const cat = (loaderData as { category?: MarketplaceCategory } | undefined)?.category;
-    const canonical = { rel: "canonical" as const, href: siteUrl(`/category/${params.slug}`) };
+    const canonical = { rel: "canonical" as const, href: siteUrl(categoryPath(params.slug)) };
     if (!cat) {
       return {
         meta: [{ title: `Category — ${SITE_NAME}` }, { name: "robots", content: "noindex" }],
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/category/$slug")({
         { title },
         { name: "description", content: description },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: siteUrl(`/category/${cat.slug}`) },
+        { property: "og:url", content: siteUrl(categoryPath(cat.slug)) },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { name: "twitter:title", content: title },
@@ -59,7 +60,7 @@ export const Route = createFileRoute("/category/$slug")({
         jsonLd(
           breadcrumbLd([
             { name: "Home", path: "/" },
-            { name: cat.name, path: `/category/${cat.slug}` },
+            { name: cat.name, path: categoryPath(cat.slug) },
           ]),
           `ld-breadcrumb-category-${cat.slug}`,
         ),

@@ -23,6 +23,18 @@ export function siteUrl(path = "/"): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+// Slugs come straight from the catalog and some contain spaces or commas
+// (e.g. "Ripe Bananas, Mandizi, Ndizi"). Percent-encode them so sitemap,
+// canonical, og:url and JSON-LD URLs are valid — matching what the
+// router's <Link params> already produces for the same pages.
+export function productPath(slug: string): string {
+  return `/product/${encodeURIComponent(slug)}`;
+}
+
+export function categoryPath(slug: string): string {
+  return `/category/${encodeURIComponent(slug)}`;
+}
+
 export type JsonLdScript = {
   type: "application/ld+json";
   children: string;
@@ -518,7 +530,7 @@ export function productLd(product: MarketplaceProduct, category?: MarketplaceCat
           price: product.currentPrice!.shelfRateKes.toFixed(2),
           priceCurrency: "KES",
           availability: schemaAvailability(availability),
-          url: siteUrl(`/product/${product.slug}`),
+          url: siteUrl(productPath(product.slug)),
           itemCondition: "https://schema.org/NewCondition",
           priceValidUntil: validUntil,
           hasMerchantReturnPolicy: returns,
@@ -535,7 +547,7 @@ export function productLd(product: MarketplaceProduct, category?: MarketplaceCat
         price: u.priceKes.toFixed(2),
         priceCurrency: "KES",
         availability: schemaAvailability(u.availability),
-        url: siteUrl(`/product/${product.slug}`),
+        url: siteUrl(productPath(product.slug)),
         itemCondition: "https://schema.org/NewCondition",
         priceValidUntil: validUntil,
         hasMerchantReturnPolicy: returns,
@@ -582,7 +594,7 @@ export function productLd(product: MarketplaceProduct, category?: MarketplaceCat
     // productID falls back on sku but is a stronger identifier for Google.
     productID: product.itemCd ?? product.id,
     image: images.length ? images : [product.thumbnailUrl],
-    url: siteUrl(`/product/${product.slug}`),
+    url: siteUrl(productPath(product.slug)),
     category: category?.name,
     brand: { "@type": "Brand", name: "Tradly" },
     countryOfOrigin: product.countryOfOrigin ?? undefined,
@@ -607,12 +619,12 @@ export function categoryItemListLd(category: MarketplaceCategory, products: Mark
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: category.name,
-    url: siteUrl(`/category/${category.slug}`),
+    url: siteUrl(categoryPath(category.slug)),
     numberOfItems: products.length,
     itemListElement: products.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: siteUrl(`/product/${p.slug}`),
+      url: siteUrl(productPath(p.slug)),
       name: p.name,
     })),
   };
