@@ -13,6 +13,8 @@ import { useCartStore } from "../marketplace/store/cartStore";
 import { formatKes } from "../marketplace/lib/format";
 import {
   siteUrl,
+  productPath,
+  categoryPath,
   jsonLd,
   productLd,
   breadcrumbLd,
@@ -51,7 +53,7 @@ export const Route = createFileRoute("/product/$slug")({
       | { product?: MarketplaceProduct; category?: MarketplaceCategory }
       | undefined;
     const p = data?.product;
-    const canonical = { rel: "canonical" as const, href: siteUrl(`/product/${params.slug}`) };
+    const canonical = { rel: "canonical" as const, href: siteUrl(productPath(params.slug)) };
     if (!p) {
       return {
         meta: [{ title: `Product — ${SITE_NAME}` }, { name: "robots", content: "noindex" }],
@@ -74,7 +76,7 @@ export const Route = createFileRoute("/product/$slug")({
         { title },
         { name: "description", content: p.description },
         { property: "og:type", content: "product" },
-        { property: "og:url", content: siteUrl(`/product/${p.slug}`) },
+        { property: "og:url", content: siteUrl(productPath(p.slug)) },
         { property: "og:title", content: ogTitle },
         { property: "og:description", content: p.description },
         { property: "og:image", content: p.thumbnailUrl },
@@ -92,8 +94,8 @@ export const Route = createFileRoute("/product/$slug")({
         jsonLd(
           breadcrumbLd([
             { name: "Home", path: "/" },
-            ...(category ? [{ name: category.name, path: `/category/${category.slug}` }] : []),
-            { name: p.name, path: `/product/${p.slug}` },
+            ...(category ? [{ name: category.name, path: categoryPath(category.slug) }] : []),
+            { name: p.name, path: productPath(p.slug) },
           ]),
           `ld-breadcrumb-product-${p.slug}`,
         ),

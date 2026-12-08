@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
-import { SITE_URL } from "../marketplace/lib/seo";
+import { SITE_URL, productPath, categoryPath } from "../marketplace/lib/seo";
 
 // Sitemap is generated server-side per request. Read the catalog directly
 // from Supabase (anon-key readable rows only — RLS: only published products
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             ]);
             for (const c of cats.data ?? []) {
               entries.push({
-                path: `/category/${(c as { slug: string }).slug}`,
+                path: categoryPath((c as { slug: string }).slug),
                 changefreq: "daily",
                 priority: "0.8",
               });
@@ -54,7 +54,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             for (const p of prods.data ?? []) {
               const row = p as { slug: string; name: string | null; thumbnail_url: string | null };
               entries.push({
-                path: `/product/${row.slug}`,
+                path: productPath(row.slug),
                 changefreq: "daily",
                 priority: "0.7",
                 images: row.thumbnail_url
